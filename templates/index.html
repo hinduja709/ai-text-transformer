@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Transformer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>AI Text Transformer</h1>
+            <p>Transform your text using Artificial Intelligence</p>
+        </div>
+
+        <div class="card">
+
+            <label for="text">Enter your text</label>
+
+            <textarea
+                id="text"
+                placeholder="Paste or type your text here..."
+            ></textarea>
+
+            <label for="action">Choose an action</label>
+
+            <select id="action">
+                <option value="summarize">Summarize</option>
+                <option value="simplify">Simplify</option>
+                <option value="professional">Make Professional</option>
+                <option value="grammar">Fix Grammar</option>
+                <option value="keypoints">Generate Key Points</option>
+            </select>
+
+            <button onclick="transformText()">
+                Transform with AI
+            </button>
+
+        </div>
+
+        <div class="result-card">
+
+            <h2>AI Result</h2>
+
+            <div id="result">
+                Your AI-generated result will appear here.
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        async function transformText() {
+
+            const text = document.getElementById("text").value;
+            const action = document.getElementById("action").value;
+            const result = document.getElementById("result");
+
+            if (!text.trim()) {
+                result.innerText = "Please enter some text first.";
+                return;
+            }
+
+            result.innerText = "AI is processing your text...";
+
+            try {
+                const response = await fetch("/transform", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        action: action
+                    })
+                });
+
+                const data = await response.json();
+
+                result.innerText = data.result;
+
+            } catch (error) {
+                result.innerText = "Something went wrong. Please try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>
